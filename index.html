@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>พรรค คำว่าแร้ - เบอร์ 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-pink: #FF69B4; 
+            --dark-bg: #0f0f0f;
+            --policy-pink: #FF99CC; 
+            --light-text: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { background-color: var(--dark-bg); color: var(--light-text); overflow-x: hidden; }
+
+        /* --- 1. HERO SECTION (หน้าปก) --- */
+        .hero-container { 
+            height: 100vh; 
+            width: 100%; 
+            position: fixed; 
+            top: 0;
+            z-index: 1; 
+            overflow: hidden;
+            will-change: filter, transform;
+        }
+
+        .sticky-wrapper {
+            position: relative; height: 100%; width: 100%;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .bg-image {
+            position: absolute; width: 100%; height: 100%; object-fit: cover;
+            filter: blur(25px); transform: scale(1.15); z-index: 1;
+            transition: filter 0.1s linear, transform 0.1s linear; 
+        }
+        
+        .overlay { 
+            position: absolute; width: 100%; height: 100%; 
+            background: rgba(0, 0, 0, 0.3); z-index: 2; 
+        }
+        
+        .title-group { 
+            position: relative; z-index: 10; text-align: center; 
+        }
+
+        .party-name {
+            font-size: clamp(3rem, 12vw, 8rem); font-weight: 900;
+            background-image: linear-gradient(to bottom, #fff, #ff9cd1);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1; margin-bottom: 15px;
+        }
+
+        .vote-number {
+            font-size: clamp(4.5rem, 15vw, 10rem); font-weight: 800;
+            color: var(--primary-pink); 
+            text-shadow: 0 0 40px rgba(255, 105, 180, 0.6);
+        }
+
+        /* --- 2. POLICY TRACK (รางเลื่อนสำหรับนโยบาย) --- */
+        .policy-track {
+            position: relative;
+            z-index: 20;
+            /* แก้ไข: เพิ่มความสูงให้พอดีกับ 7 นโยบาย (ยิ่งสูงยิ่งเลื่อนช้าอ่านง่าย) */
+            height: 850vh; 
+            margin-top: 90vh;
+        }
+
+        .sticky-view {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            background-color: var(--policy-pink);
+            border-top-left-radius: 0px; 
+            border-top-right-radius: 0px;
+            box-shadow: 0 -30px 60px rgba(0,0,0,0.6);
+            overflow: hidden; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .Polic-Title {
+            position: absolute;
+            top: 10%;
+            z-index: 30;
+            font-size: clamp(4.5rem, 8vw, 6.5rem);
+            font-weight: 800;
+            background-image: linear-gradient(to bottom, #f530ff, #b2119a);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .card-container {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            height: 60%; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .policy-card {
+            position: absolute;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            opacity: 0; 
+            transform: translateY(50px); 
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); /* ปรับให้ไวขึ้นนิดนึงเพื่อให้ทันใจ */
+            padding: 0 40px;
+            pointer-events: none; /* ป้องกันการบังกันเอง */
+        }
+
+        .policy-card.active {
+            opacity: 1;
+            transform: translateY(0);
+            z-index: 10;
+            pointer-events: all;
+        }
+
+        .policy-image { flex: 1; display: flex; justify-content: center; }
+        .policy-image img { max-width: 100%; max-height: 350px; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.2)); }
+
+        .policy-text { flex: 1.2; color: #333; }
+        .policy-text h2 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; color: #000; }
+        .policy-text p { font-size: 1.4rem; line-height: 1.6; font-weight: 500; }
+
+        footer {
+            position: relative;
+            z-index: 30;
+            padding: 80px 20px;
+            background: #000;
+            text-align: center;
+            color: #555;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="hero-container" id="hero">
+        <div class="sticky-wrapper">
+            <img src="wpp1.jpg" alt="หน้าปก" class="bg-image" id="bgImage">
+            <div class="overlay"></div>
+            <div class="title-group" id="titleGroup">
+                <h1 class="party-name">พรรค คำว่าแร้</h1>
+                <h2 class="vote-number">เบอร์ 1</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="policy-track" id="policyTrack">
+        <div class="sticky-view">
+            <h1 class="Polic-Title">นโยบาย</h1>
+            
+            <div class="card-container">
+                
+                <div class="policy-card" id="card-1">
+                    <div class="policy-image"><img src="mail-icon.png" alt="Icon 1"></div>
+                    <div class="policy-text">
+                        <h2>จภ.สื่อรัก</h2>
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Unde nemo quia adipisci eum aut harum, dolore repellendus facilis nulla, pariatur distinctio. Explicabo amet dolorem aspernatur. Veritatis sunt sequi accusantium ipsa?</p>
+                    </div>
+                </div>
+
+                <div class="policy-card" id="card-2">
+                    <div class="policy-image"><img src="food-icon.png" alt="Icon 2"></div>
+                    <div class="policy-text">
+                        <h2>ตารางกิจกรรม</h2>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi praesentium voluptatum asperiores sapiente adipisci reprehenderit ratione velit error libero minus est voluptatibus fugiat sit, sunt architecto fuga aut beatae deleniti?</p>
+                    </div>
+                </div>
+
+                <div class="policy-card" id="card-3">
+                    <div class="policy-image"><img src="music-icon.png" alt="Icon 3"></div>
+                    <div class="policy-text">
+                        <h2>กล่องพยาบาล</h2>
+                        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dignissimos cum perferendis eveniet placeat corrupti, tempora, nisi omnis illo exercitationem harum voluptates blanditiis similique porro voluptas assumenda voluptatem ipsam officia vel!</p>
+                    </div>
+                </div>
+
+                <div class="policy-card" id="card-4">
+                    <div class="policy-image"><img src="music-icon.png" alt="Icon 4"></div>
+                    <div class="policy-text">
+                        <h2>กระดาษห่อผ้าอนามัย</h2>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cum voluptatum totam a nihil, molestiae nisi vel, voluptatibus soluta sapiente esse magni. Mollitia, omnis? Accusamus enim nisi quidem tenetur deleniti impedit!</p>
+                    </div>
+                </div>
+
+                <div class="policy-card" id="card-5">
+                    <div class="policy-image"><img src="music-icon.png" alt="Icon 5"></div>
+                    <div class="policy-text">
+                        <h2>จัดห้องพัสดุ</h2>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta veniam optio asperiores sit provident quae porro ea neque voluptatibus earum non odit deserunt eos, sequi voluptas dignissimos! Nihil, nesciunt magni.</p>
+                    </div>
+                </div>
+
+                <div class="policy-card" id="card-6">
+                    <div class="policy-image"><img src="music-icon.png" alt="Icon 6"></div>
+                    <div class="policy-text">
+                        <h2>ราวแขวนชุดพิธีการ</h2>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Vero illo quasi magni corporis ipsam alias explicabo odio doloremque iusto quas mollitia sit error iure, officia ullam dignissimos quidem tempore nulla.</p>
+                    </div>
+                </div>
+
+                <div class="policy-card" id="card-7">
+                    <div class="policy-image"><img src="music-icon.png" alt="Icon 7"></div>
+                    <div class="policy-text">
+                        <h2>ปรับปรุงอุปกรณ์กีฬา</h2>
+                        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Id saepe nemo, eveniet eos adipisci molestiae. Praesentium exercitationem, est, eveniet fugiat beatae illo repudiandae sit adipisci rerum officiis dicta ullam. Ducimus.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; ติดต่อสอบถาม พรรคคำว่าแร้ เบอร์ 1</p>
+        <p style="margin-top: 15px; color: var(--primary-pink);">#</p>
+    </footer>
+
+    <script>
+        // --- ส่วนที่ 1: หน้าปก (เหมือนเดิม) ---
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const bgImage = document.getElementById('bgImage');
+            const titleGroup = document.getElementById('titleGroup');
+
+            const clearZone = 300; 
+            if (scrollY < clearZone) {
+                const progress = scrollY / clearZone;
+                bgImage.style.filter = `blur(${25 - (progress * 25)}px)`;
+                bgImage.style.transform = `scale(${1.15 - (progress * 0.05)})`;
+                titleGroup.style.opacity = 1;
+            } else {
+                bgImage.style.filter = `blur(0px)`;
+                bgImage.style.transform = `scale(1.1)`;
+                
+                const fadeDist = scrollY - clearZone;
+                const opacity = 1 - (fadeDist / 400);
+                titleGroup.style.opacity = Math.max(0, opacity);
+            }
+
+            // --- ส่วนที่ 2: จัดการนโยบาย (Logic ใหม่: คำนวณอัตโนมัติ 7 ใบ) ---
+            const track = document.getElementById('policyTrack');
+            const trackTop = track.offsetTop;
+            const trackHeight = track.offsetHeight;
+            const windowHeight = window.innerHeight;
+
+            // คำนวณความคืบหน้า 0.0 ถึง 1.0
+            const rawProgress = (scrollY - trackTop) / (trackHeight - windowHeight);
+            const progress = Math.min(Math.max(rawProgress, 0), 1);
+
+            const cards = document.querySelectorAll('.policy-card');
+            const totalCards = cards.length; // มีกี่ใบ Code จะรู้อัตโนมัติ (7 ใบ)
+
+            // คำนวณว่าตอนนี้ควรแสดงใบที่เท่าไหร่ (0 ถึง 6)
+            // ใช้ Math.floor เพื่อปัดเศษลง
+            let activeIndex = Math.floor(progress * totalCards);
+
+            // กันไม่ให้ index เกินจำนวนที่มี (เช่น progress = 1.0 อาจจะได้ index 7 ซึ่งไม่มีจริง)
+            if (activeIndex >= totalCards) {
+                activeIndex = totalCards - 1;
+            }
+
+            // วนลูปสั่งเปิด/ปิดการ์ด
+            cards.forEach((card, index) => {
+                if (index === activeIndex) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
